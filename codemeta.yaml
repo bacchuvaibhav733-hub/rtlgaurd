@@ -1,0 +1,29 @@
+repo: ghcr.io/<your-username>/rtlguard:latest
+name: rtlguard
+description: AI-assisted hardware trojan detection for open-source Verilog/FPGA designs
+keywords:
+  - hardware-security
+  - hardware-trojan
+  - fpga
+  - rtl
+  - verilog
+  - machine-learning
+  - eda
+  - trustworthy-hardware
+  - trust-hub
+license: MIT
+languages:
+  - Python
+  - Verilog
+  - SystemVerilog
+topics:
+  - hardware-trojan-detection
+  - hardware-security
+  - fpga
+  - rtl-design
+  - machine-learning
+  - eda
+  - verilog
+  - systemverilog
+  - trustworthy-hardware
+  - ai-for-chip-design

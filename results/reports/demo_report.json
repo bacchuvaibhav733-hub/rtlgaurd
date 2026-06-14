@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "generated_at": "2026-06-14T08:36:46.970378+00:00",
+    "rtlguard_version": "0.1.0",
+    "model_name": "random_forest"
+  },
+  "findings": [
+    {
+      "file_path": "rtl\\targets\\aes128\\aes_top.v",
+      "verdict": "benign",
+      "probability": 0.3351955266955269,
+      "confidence": 0.6648044733044731,
+      "explanation": [
+        "Model predicts verdict='benign' with probability 0.335.",
+        "Inspect top features for suspicious signal patterns."
+      ],
+      "top_features": [],
+      "rule_id": "RTLGUARD-TROJAN"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# Core scientific stack
+numpy>=1.24,<3.0
+pandas>=2.0,<3.0
+scipy>=1.11,<2.0
+
+# Machine learning
+scikit-learn>=1.3,<2.0
+joblib>=1.3,<2.0
+
+# Verilog parsing and analysis
+pyverilog>=1.3.0
+ply>=3.11
+textx>=4.0
+
+# Visualization
+matplotlib>=3.7,<4.0
+seaborn>=0.13,<1.0
+
+# Configuration and CLI
+pyyaml>=6.0,<7.0
+click>=8.1,<9.0
+rich>=13.0,<14.0
+tqdm>=4.66,<5.0
+
+# Reporting
+tabulate>=0.9.0
+jinja2>=3.1,<4.0
+
+# Reproducibility
+PyYAML>=6.0,<7.0

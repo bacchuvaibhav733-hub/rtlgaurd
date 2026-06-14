@@ -1,0 +1,336 @@
+{
+  "classification_report": {
+    "0": {
+      "f1-score": 0.9473684210526315,
+      "precision": 0.9,
+      "recall": 1.0,
+      "support": 36.0
+    },
+    "1": {
+      "f1-score": 0.9411764705882353,
+      "precision": 1.0,
+      "recall": 0.8888888888888888,
+      "support": 36.0
+    },
+    "accuracy": 0.9444444444444444,
+    "macro avg": {
+      "f1-score": 0.9442724458204335,
+      "precision": 0.95,
+      "recall": 0.9444444444444444,
+      "support": 72.0
+    },
+    "weighted avg": {
+      "f1-score": 0.9442724458204333,
+      "precision": 0.9500000000000001,
+      "recall": 0.9444444444444444,
+      "support": 72.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      36,
+      0
+    ],
+    [
+      4,
+      32
+    ]
+  ],
+  "feature_importances": [
+    {
+      "feature": "num_lines",
+      "importance": 0.7560058429424137
+    },
+    {
+      "feature": "num_xz_assignments",
+      "importance": 0.0270115542824117
+    },
+    {
+      "feature": "num_ports",
+      "importance": 0.01994394554438567
+    },
+    {
+      "feature": "num_input_ports",
+      "importance": 0.018168527753795374
+    },
+    {
+      "feature": "num_output_ports",
+      "importance": 0.015984368111841694
+    },
+    {
+      "feature": "signal_to_port_ratio",
+      "importance": 0.015597463924291243
+    },
+    {
+      "feature": "localparam_count",
+      "importance": 0.015078436546855681
+    },
+    {
+      "feature": "max_signal_name_length",
+      "importance": 0.014982242331562505
+    },
+    {
+      "feature": "max_nesting_depth",
+      "importance": 0.013808357528937304
+    },
+    {
+      "feature": "num_parameters",
+      "importance": 0.012131375330977934
+    },
+    {
+      "feature": "case_to_if_ratio",
+      "importance": 0.01160316767576012
+    },
+    {
+      "feature": "num_case_statements",
+      "importance": 0.010445552603342734
+    },
+    {
+      "feature": "num_if_statements",
+      "importance": 0.009974425126242404
+    },
+    {
+      "feature": "num_fsm_signals",
+      "importance": 0.007796357079958291
+    },
+    {
+      "feature": "num_combinational_always",
+      "importance": 0.0068056040384178815
+    },
+    {
+      "feature": "num_instances",
+      "importance": 0.00583232170269059
+    },
+    {
+      "feature": "register_to_signal_ratio",
+      "importance": 0.005418675135536157
+    },
+    {
+      "feature": "has_clock",
+      "importance": 0.00425365513511602
+    },
+    {
+      "feature": "sequential_to_total_always",
+      "importance": 0.004215644185198582
+    },
+    {
+      "feature": "entropy_of_signal_names",
+      "importance": 0.0040142355458283605
+    },
+    {
+      "feature": "num_always_blocks",
+      "importance": 0.003961478478646221
+    },
+    {
+      "feature": "has_reset",
+      "importance": 0.003522972636546567
+    },
+    {
+      "feature": "num_sequential_always",
+      "importance": 0.003519786149831804
+    },
+    {
+      "feature": "num_signals",
+      "importance": 0.003082941540799394
+    },
+    {
+      "feature": "num_registers",
+      "importance": 0.002796805424676697
+    },
+    {
+      "feature": "num_single_letter_signals",
+      "importance": 0.002104979334030011
+    },
+    {
+      "feature": "num_for_loops",
+      "importance": 0.001939283909905394
+    },
+    {
+      "feature": "generate_block_count",
+      "importance": 0.0
+    },
+    {
+      "feature": "ifdef_count",
+      "importance": 0.0
+    },
+    {
+      "feature": "include_count",
+      "importance": 0.0
+    },
+    {
+      "feature": "instance_to_signal_ratio",
+      "importance": 0.0
+    },
+    {
+      "feature": "num_assigns",
+      "importance": 0.0
+    },
+    {
+      "feature": "num_dead_code_comments",
+      "importance": 0.0
+    },
+    {
+      "feature": "num_inout_ports",
+      "importance": 0.0
+    },
+    {
+      "feature": "num_long_signal_names",
+      "importance": 0.0
+    },
+    {
+      "feature": "num_modules",
+      "importance": 0.0
+    },
+    {
+      "feature": "num_modules_with_no_ports",
+      "importance": 0.0
+    },
+    {
+      "feature": "num_unused_modules",
+      "importance": 0.0
+    },
+    {
+      "feature": "num_while_loops",
+      "importance": 0.0
+    },
+    {
+      "feature": "num_wires",
+      "importance": 0.0
+    },
+    {
+      "feature": "parameter_count_over_5",
+      "importance": 0.0
+    },
+    {
+      "feature": "payload_keyword_count",
+      "importance": 0.0
+    },
+    {
+      "feature": "rare_signal_count",
+      "importance": 0.0
+    },
+    {
+      "feature": "suspicious_name_count",
+      "importance": 0.0
+    },
+    {
+      "feature": "trigger_keyword_count",
+      "importance": 0.0
+    },
+    {
+      "feature": "unused_signal_count",
+      "importance": 0.0
+    }
+  ],
+  "figures": [
+    "results\\figures\\roc_curves.png",
+    "results\\figures\\pr_curves.png",
+    "results\\figures\\confusion_matrix.png"
+  ],
+  "model_name": "random_forest",
+  "n_samples": 72,
+  "pr_curve": {
+    "precision": [
+      0.5,
+      0.5294117647058824,
+      0.5625,
+      0.6,
+      0.5932203389830508,
+      0.6363636363636364,
+      0.6862745098039216,
+      0.7446808510638298,
+      0.813953488372093,
+      0.8974358974358975,
+      0.8918918918918919,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.9722222222222222,
+      0.9722222222222222,
+      0.9722222222222222,
+      0.9722222222222222,
+      0.9722222222222222,
+      0.9722222222222222,
+      0.9166666666666666,
+      0.9166666666666666,
+      0.8888888888888888,
+      0.8611111111111112,
+      0.8055555555555556,
+      0.7777777777777778,
+      0.7222222222222222,
+      0.6111111111111112,
+      0.5277777777777778,
+      0.5,
+      0.4444444444444444,
+      0.3611111111111111,
+      0.3055555555555556,
+      0.2222222222222222,
+      0.1388888888888889,
+      0.08333333333333333,
+      0.0
+    ]
+  },
+  "roc_curve": {
+    "fpr": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1111111111111111,
+      0.1111111111111111,
+      0.6666666666666666,
+      0.6666666666666666,
+      1.0
+    ],
+    "tpr": [
+      0.0,
+      0.08333333333333333,
+      0.1388888888888889,
+      0.3055555555555556,
+      0.3611111111111111,
+      0.4444444444444444,
+      0.5,
+      0.5277777777777778,
+      0.6111111111111112,
+      0.7222222222222222,
+      0.7777777777777778,
+      0.8055555555555556,
+      0.8611111111111112,
+      0.9166666666666666,
+      0.9166666666666666,
+      0.9722222222222222,
+      0.9722222222222222,
+      1.0,
+      1.0
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+# Model development notebook
+
+This notebook covers hyperparameter sweeps, cross-validation, and the
+ROC / PR curves for the registered models.
+
+```python
+import joblib
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.metrics import RocCurveDisplay
+
+df = pd.read_parquet("data/processed/features.parquet")
+feature_cols = [c for c in df.columns if not c.startswith("__")]
+X = df[feature_cols].to_numpy()
+y = df["__label__"].to_numpy()
+
+plt.figure(figsize=(7, 5))
+for name in ["logistic_regression", "random_forest", "gradient_boosting", "mlp"]:
+    model = joblib.load(f"models/{name}.joblib")
+    RocCurveDisplay.from_estimator(model, X, y, name=name, ax=plt.gca())
+plt.plot([0, 1], [0, 1], "k--", alpha=0.5)
+plt.title("ROC overlay")
+plt.tight_layout()
+plt.show()
+```

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: >
+  If you use RTLGuard in academic work, please cite it using the metadata
+  in this CITATION.cff file.
+title: "RTLGuard"
+subtitle: "AI-assisted hardware trojan detection for open-source Verilog / FPGA designs"
+version: 0.1.0
+date-released: 2026-06-14
+license: MIT
+repository-code: "https://github.com/<your-username>/rtlguard"
+keywords:
+  - hardware-security
+  - hardware-trojan
+  - fpga
+  - rtl
+  - verilog
+  - machine-learning
+  - eda
+  - trustworthy-hardware
+authors:
+  - family-names: "RTLGuard Contributors"
+    given-names: "ECE Hardware Security Lab"
+preferred-citation:
+  type: software
+  title: "RTLGuard: AI-assisted hardware trojan detection for open-source Verilog / FPGA designs"
+  authors:
+    - family-names: "RTLGuard Contributors"
+  year: 2026
+  url: "https://github.com/<your-username>/rtlguard"

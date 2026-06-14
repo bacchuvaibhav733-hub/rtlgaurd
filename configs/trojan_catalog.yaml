@@ -1,0 +1,93 @@
+# RTLGuard hardware trojan catalog.
+# Each entry encodes a known trojan family drawn from published Trust-HUB
+# benchmarks, the OpenTitan threat model, and the academic literature.
+#
+# Fields:
+#   id          : stable identifier (used as label)
+#   family      : trojan family classification
+#   trigger     : description of the trigger condition
+#   payload     : description of the payload effect
+#   severity    : critical | high | medium | low
+#   reference   : bibliographic or Trust-HUB reference
+#   templates   : list of Verilog template file basenames
+#   detectable_signals : heuristic signal-level indicators
+
+trojans:
+  - id: T0001
+    family: always_on
+    trigger: combinational tautology (e.g. wire g = 1'b1)
+    payload: drives an output to a fixed value regardless of inputs
+    severity: medium
+    reference: Trust-HUB Trust-HUB.org (basic taxonomy)
+    templates: [payload_always_on.v]
+    detectable_signals: [unused_inputs, redundant_logic, fixed_constants]
+
+  - id: T0002
+    family: counter_trigger
+    trigger: N-cycle internal counter reaches a value
+    payload: leaks information or corrupts state on activation
+    severity: high
+    reference: Trust-HUB RS232-T1000 / T1100 family
+    templates: [payload_trigger_counter.v]
+    detectable_signals: [long_counter, hidden_state, sequential_dead_code]
+
+  - id: T0003
+    family: sensor_trigger
+    trigger: rare physical/environmental condition (e.g. temperature sensor)
+    payload: side-channel leakage or denial of service
+    severity: high
+    reference: Trust-HUB AES-T100 family
+    templates: [payload_trigger_sensor.v]
+    detectable_signals: [sensor_signal, analog_input, threshold_compare]
+
+  - id: T0004
+    family: combinational_trigger
+    trigger: rare input pattern (e.g. 0xDEADBEEF on data bus)
+    payload: opens a backdoor to override the legitimate FSM
+    severity: critical
+    reference: Trust-HUB BasicRSA-T100 / OpenTitan backdoor study
+    templates: [payload_combinational_trigger.v]
+    detectable_signals: [magic_constant, deep_equality_chain, sparse_case]
+
+  - id: T0005
+    family: payload_leakage
+    trigger: counter or FSM-based state
+    payload: leaks secret key bits through an unused output or test pin
+    severity: critical
+    reference: Trust-HUB AES-T200 / AES-T300
+    templates: [payload_leakage.v]
+    detectable_signals: [hidden_output, unused_port_driven, output_x_z]
+
+  - id: T0006
+    family: denial_of_service
+    trigger: rare sequence of operations
+    payload: freezes the clock or stalls the FSM indefinitely
+    severity: high
+    reference: Trust-HUB EthernetMAC10GE-T500 family
+    templates: [payload_dos.v]
+    detectable_signals: [clock_gate, fsm_deadlock, infinite_loop]
+
+  - id: T0007
+    family: functional_change
+    trigger: triggered on specific input pattern
+    payload: alters arithmetic or logical operation result
+    severity: critical
+    reference: Trust-HUB MIPS-T400 family
+    templates: [payload_functional_change.v]
+    detectable_signals: [overridden_arithmetic, mux_backdoor, redundant_mux]
+
+  - id: T0008
+    family: performance_degradation
+    trigger: post-activation steady state
+    payload: deliberately throttles throughput or adds latency
+    severity: medium
+    reference: Trust-HUB EthernetMAC-T200 family
+    templates: [payload_perf_degradation.v]
+    detectable_signals: [delay_insertion, additional_pipeline, throttle_signal]
+
+benign_indicators:
+  - clean_reset_architecture
+  - documented_state_machine
+  - parameterized_design
+  - synthesis_directives_present
+  - assertion_coverage

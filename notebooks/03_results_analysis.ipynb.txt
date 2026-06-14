@@ -1,0 +1,26 @@
+# Results analysis notebook
+
+This notebook loads the evaluation JSON, builds the comparison table,
+and produces the headline bar chart for the README.
+
+```python
+import json
+import pandas as pd
+import matplotlib.pyplot as plt
+
+summary = json.loads(open("models/all_models_summary.json").read())
+rows = [
+    {
+        "model": r["model"],
+        "f1": r["test_metrics"]["f1"],
+        "roc_auc": r["test_metrics"]["roc_auc"],
+    }
+    for r in summary
+]
+df = pd.DataFrame(rows).sort_values("f1", ascending=False)
+df.plot(x="model", y="f1", kind="bar", color="#1b5e20", legend=False)
+plt.ylabel("F1")
+plt.title("Headline F1 by model")
+plt.tight_layout()
+plt.show()
+```

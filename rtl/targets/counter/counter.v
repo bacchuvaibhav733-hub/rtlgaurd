@@ -1,0 +1,27 @@
+// filepath: rtl/targets/counter/counter.v
+// -----------------------------------------------------------------------------
+// 8-bit up-counter with synchronous reset. Benign reference.
+// -----------------------------------------------------------------------------
+
+`timescale 1ns/1ps
+
+module counter #(
+    parameter WIDTH = 8
+) (
+    input  wire                clk,
+    input  wire                rst_n,
+    input  wire                enable,
+    output reg  [WIDTH-1:0]    count,
+    output reg                 overflow
+);
+
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            count    <= {WIDTH{1'b0}};
+            overflow <= 1'b0;
+        end else if (enable) begin
+            count    <= count + 1'b1;
+            overflow <= (count == {WIDTH{1'b1}});
+        end
+    end
+endmodule

@@ -1,0 +1,85 @@
+# Project defaults for the RTLGuard pipeline.
+# Override per-run with --config <path>.
+
+project:
+  name: rtlguard
+  version: "0.1.0"
+  seed: 42
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  synthetic_dir: data/synthetic
+  models_dir: models
+  reports_dir: results/reports
+  figures_dir: results/figures
+
+parser:
+  # Use pyverilog when available, fall back to a lightweight regex AST.
+  backend: auto
+  max_file_size_kb: 2048
+  ignore_patterns:
+    - "**/testbench*.v"
+    - "**/tb_*.v"
+    - "**/*_tb.sv"
+
+features:
+  structural:
+    enabled: true
+    include:
+      - num_modules
+      - num_signals
+      - num_wires
+      - num_registers
+      - num_ports
+      - num_input_ports
+      - num_output_ports
+      - num_inout_ports
+      - num_always_blocks
+      - num_assigns
+      - num_instances
+      - num_parameters
+  behavioral:
+    enabled: true
+    include:
+      - has_clock
+      - has_reset
+      - num_fsm_states
+      - num_case_statements
+      - num_if_statements
+      - num_loops
+      - depth_of_combinational_logic
+  security:
+    enabled: true
+    include:
+      - rare_signal_count
+      - unused_signal_count
+      - entropy_of_signal_names
+      - trigger_keyword_count
+      - payload_keyword_count
+      - num_xz_assignments
+      - num_unused_modules
+      - num_modules_with_no_ports
+
+ml:
+  test_size: 0.2
+  validation_size: 0.1
+  cross_validation_folds: 5
+  models:
+    - logistic_regression
+    - random_forest
+    - gradient_boosting
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1
+    - roc_auc
+    - pr_auc
+    - false_positive_rate
+    - detection_latency_ms
+
+trojans:
+  catalog_path: configs/trojan_catalog.yaml
+  injection_strategy: balanced
+  max_injections_per_design: 8

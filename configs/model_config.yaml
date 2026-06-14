@@ -1,0 +1,45 @@
+# ML model configurations for the RTLGuard pipeline.
+# These are lightweight defaults; advanced users can extend with PyTorch
+# or XGBoost models (the `train` entrypoint auto-discovers any registered
+# model class).
+
+logistic_regression:
+  enabled: true
+  class: sklearn.linear_model.LogisticRegression
+  params:
+    max_iter: 1000
+    C: 1.0
+    solver: lbfgs
+    class_weight: balanced
+    random_state: 42
+
+random_forest:
+  enabled: true
+  class: sklearn.ensemble.RandomForestClassifier
+  params:
+    n_estimators: 300
+    max_depth: 12
+    min_samples_leaf: 2
+    n_jobs: -1
+    class_weight: balanced
+    random_state: 42
+
+gradient_boosting:
+  enabled: true
+  class: sklearn.ensemble.GradientBoostingClassifier
+  params:
+    n_estimators: 200
+    max_depth: 3
+    learning_rate: 0.05
+    subsample: 0.8
+    random_state: 42
+
+mlp:
+  enabled: true
+  class: sklearn.neural_network.MLPClassifier
+  params:
+    hidden_layer_sizes: [128, 64]
+    activation: relu
+    max_iter: 200
+    early_stopping: true
+    random_state: 42

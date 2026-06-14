@@ -1,0 +1,21 @@
+# Workflow diagram (Mermaid)
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant CLI as rtlguard CLI
+    participant P as Parser
+    participant F as FeatureExtractor
+    participant M as ML Model
+    participant R as ReportBuilder
+
+    U->>CLI: analyze design.v --model m.joblib
+    CLI->>P: parse_file(design.v)
+    P-->>CLI: Design
+    CLI->>F: extract(design)
+    F-->>CLI: FeatureVector
+    CLI->>M: predict(features)
+    M-->>CLI: probability, verdict
+    CLI->>R: build(finding)
+    R-->>U: report.md, report.json, report.sarif.json
+```

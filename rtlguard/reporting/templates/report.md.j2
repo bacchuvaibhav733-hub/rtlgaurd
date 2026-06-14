@@ -1,0 +1,45 @@
+# 🛡️ RTLGuard — Security Analysis Report
+
+> **Generated:** {{ meta.generated_at }}
+> **RTLGuard version:** {{ meta.rtlguard_version }}
+> {% if meta.get('model_name') %}**Model:** {{ meta.model_name }} (AUC ≈ {{ meta.get('roc_auc', 'n/a') }}){% endif %}
+
+## Summary
+
+| Metric | Value |
+|---|---:|
+| Designs analyzed | {{ findings | length }} |
+| Trojans detected | {{ findings | selectattr('verdict', 'equalto', 'trojan') | list | length }} |
+| Benign | {{ findings | selectattr('verdict', 'equalto', 'benign') | list | length }} |
+
+## Findings
+
+{% for f in findings %}
+### {{ loop.index }}. `{{ f.file_path }}`
+
+- **Verdict:** `{{ f.verdict }}`
+- **Probability of trojan:** `{{ '%.3f' | format(f.probability) }}`
+- **Confidence:** `{{ '%.3f' | format(f.confidence) }}`
+
+{% if f.top_features %}
+#### Top contributing features
+
+| Feature | Importance |
+|---|---:|
+{% for name, imp in f.top_features[:8] -%}
+| `{{ name }}` | {{ '%.4f' | format(imp) }} |
+{% endfor %}
+{% endif %}
+
+{% if f.explanation %}
+#### Explanation
+
+{% for line in f.explanation -%}
+- {{ line }}
+{% endfor %}
+{% endif %}
+
+---
+{% endfor %}
+
+_Report produced by RTLGuard. See `docs/methodology.md` for the underlying analysis._

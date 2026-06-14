@@ -1,0 +1,18 @@
+# Dataset exploration notebook
+
+This notebook walks through the labeled dataset, visualizes the class
+balance, and inspects a few feature distributions.
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_parquet("data/processed/features.parquet")
+df["label"] = df["__label__"].map({0: "benign", 1: "trojan"})
+
+ax = df["label"].value_counts().plot(kind="bar", color=["#1b5e20", "#9b1c31"])
+ax.set_title("Class balance")
+ax.set_ylabel("count")
+plt.tight_layout()
+plt.show()
+```

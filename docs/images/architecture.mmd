@@ -1,0 +1,19 @@
+# Architecture diagram (Mermaid)
+
+```mermaid
+flowchart LR
+    A[Verilog Source] --> B[Pyverilog Frontend]
+    B --> C[AST / Dataflow]
+    C --> D[Feature Extractor]
+    D --> E[60+ Metrics]
+    E --> F[ML Classifier]
+    G[Trojan Catalog] --> H[Synthetic Injector]
+    H --> I[Augmented Dataset]
+    I --> F
+    F --> J[Trojan Score + Top Features]
+    J --> K[Report Builder]
+    K --> L[Markdown / JSON / SARIF]
+```
+
+Save as `architecture.mmd` and render with
+[mermaid.live](https://mermaid.live) or any Mermaid-aware tool.

@@ -1,0 +1,95 @@
+{
+  "cv_scores": {
+    "accuracy": {
+      "folds": [
+        0.5,
+        0.5,
+        0.36363636363636365,
+        0.6363636363636364,
+        0.36363636363636365
+      ],
+      "mean": 0.4727272727272728,
+      "std": 0.10204520145747113
+    },
+    "f1": {
+      "folds": [
+        0.5714285714285714,
+        0.6666666666666666,
+        0.0,
+        0.7142857142857143,
+        0.46153846153846156
+      ],
+      "mean": 0.48278388278388285,
+      "std": 0.25643537291952373
+    },
+    "roc_auc": {
+      "folds": [
+        0.5277777777777778,
+        0.5555555555555556,
+        0.4666666666666667,
+        0.6666666666666666,
+        0.2
+      ],
+      "mean": 0.4833333333333334,
+      "std": 0.1557934688562765
+    }
+  },
+  "feature_names": [
+    "case_to_if_ratio",
+    "entropy_of_signal_names",
+    "generate_block_count",
+    "has_clock",
+    "has_reset",
+    "ifdef_count",
+    "include_count",
+    "instance_to_signal_ratio",
+    "localparam_count",
+    "max_nesting_depth",
+    "max_signal_name_length",
+    "num_always_blocks",
+    "num_assigns",
+    "num_case_statements",
+    "num_combinational_always",
+    "num_dead_code_comments",
+    "num_for_loops",
+    "num_fsm_signals",
+    "num_if_statements",
+    "num_inout_ports",
+    "num_input_ports",
+    "num_instances",
+    "num_lines",
+    "num_long_signal_names",
+    "num_modules",
+    "num_modules_with_no_ports",
+    "num_output_ports",
+    "num_parameters",
+    "num_ports",
+    "num_registers",
+    "num_sequential_always",
+    "num_signals",
+    "num_single_letter_signals",
+    "num_unused_modules",
+    "num_while_loops",
+    "num_wires",
+    "num_xz_assignments",
+    "parameter_count_over_5",
+    "payload_keyword_count",
+    "rare_signal_count",
+    "register_to_signal_ratio",
+    "sequential_to_total_always",
+    "signal_to_port_ratio",
+    "suspicious_name_count",
+    "trigger_keyword_count",
+    "unused_signal_count"
+  ],
+  "model_name": "mlp",
+  "model_path": "models\\mlp.joblib",
+  "test_metrics": {
+    "accuracy": 0.4666666666666667,
+    "f1": 0.6363636363636364,
+    "precision": 0.4666666666666667,
+    "recall": 1.0,
+    "roc_auc": 0.7142857142857142
+  },
+  "train_time_s": 0.01041699998313561
+}
